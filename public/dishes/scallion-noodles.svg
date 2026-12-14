@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="wood3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D4B58D"/>
+      <stop offset="100%" stop-color="#AF8659"/>
+    </linearGradient>
+    <radialGradient id="bowl3" cx="46%" cy="42%" r="56%">
+      <stop offset="0%" stop-color="#FAF6EE"/>
+      <stop offset="85%" stop-color="#E5DDD0"/>
+      <stop offset="100%" stop-color="#CCC1B0"/>
+    </radialGradient>
+    <filter id="drop3" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="4" dy="14" stdDeviation="14" flood-color="#3C2512" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#wood3)"/>
+  <g opacity="0.14" stroke="#6E4A27" stroke-width="2">
+    <path d="M0 140 Q400 120 800 145" fill="none"/>
+    <path d="M0 320 Q410 340 800 315" fill="none"/>
+    <path d="M0 490 Q390 476 800 500" fill="none"/>
+  </g>
+  <g transform="translate(652 104) rotate(4)" filter="url(#drop3)">
+    <rect x="-14" y="52" width="64" height="22" rx="6" fill="#E6DEC8"/>
+    <rect x="6" y="-12" width="9" height="405" rx="4" fill="#7D4F2A"/>
+    <rect x="24" y="-12" width="9" height="405" rx="4" fill="#683F1F"/>
+  </g>
+  <g filter="url(#drop3)">
+    <circle cx="385" cy="304" r="224" fill="url(#bowl3)"/>
+    <circle cx="385" cy="304" r="196" fill="#D5C8B5"/>
+    <circle cx="385" cy="304" r="186" fill="#7C4621"/>
+  </g>
+  <!-- Swirled glossy wheat noodles -->
+  <g fill="none" stroke-linecap="round">
+    <circle cx="385" cy="304" r="162" stroke="#C78A47" stroke-width="18"/>
+    <circle cx="385" cy="304" r="142" stroke="#DFAC69" stroke-width="16"/>
+    <circle cx="385" cy="304" r="122" stroke="#BA793A" stroke-width="16"/>
+    <circle cx="385" cy="304" r="102" stroke="#E5B777" stroke-width="15"/>
+    <circle cx="385" cy="304" r="82" stroke="#B67435" stroke-width="15"/>
+    <circle cx="385" cy="304" r="62" stroke="#E8BF84" stroke-width="14"/>
+    <circle cx="385" cy="304" r="42" stroke="#C58543" stroke-width="14"/>
+    <path d="M235 280 C275 180, 480 170, 535 286" stroke="#F0CC96" stroke-width="6" opacity="0.72"/>
+    <path d="M248 345 C300 440, 470 436, 520 330" stroke="#9B5825" stroke-width="6" opacity="0.65"/>
+    <path d="M286 240 C340 198, 435 202, 482 248" stroke="#F6D8AA" stroke-width="5" opacity="0.68"/>
+  </g>
+  <!-- Crispy caramelized charred scallions piled in center -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M322 288 Q384 252 446 286" stroke="#3B2111" stroke-width="10"/>
+    <path d="M332 324 Q390 282 452 318" stroke="#4D2B15" stroke-width="9"/>
+    <path d="M342 266 Q388 308 432 342" stroke="#2D170B" stroke-width="8"/>
+    <path d="M334 344 Q388 318 442 268" stroke="#5A3318" stroke-width="8"/>
+    <path d="M352 296 Q392 276 426 306" stroke="#7A4824" stroke-width="5"/>
+  </g>
+  <!-- Fresh green scallion rings -->
+  <g fill="#53A847" stroke="#2C6E25" stroke-width="2">
+    <circle cx="366" cy="274" r="7"/>
+    <circle cx="408" cy="282" r="6.5"/>
+    <circle cx="386" cy="308" r="7.5"/>
+    <circle cx="352" cy="326" r="6"/>
+    <circle cx="422" cy="322" r="6.5"/>
+    <circle cx="392" cy="346" r="6"/>
+  </g>
+</svg>

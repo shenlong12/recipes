@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="wood4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D5B58C"/>
+      <stop offset="100%" stop-color="#AE8356"/>
+    </linearGradient>
+    <radialGradient id="plate4" cx="46%" cy="42%" r="56%">
+      <stop offset="0%" stop-color="#FAF6EF"/>
+      <stop offset="86%" stop-color="#E5DCCE"/>
+      <stop offset="100%" stop-color="#CFC3B2"/>
+    </radialGradient>
+    <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C8531E"/>
+      <stop offset="50%" stop-color="#8F2A0B"/>
+      <stop offset="100%" stop-color="#531305"/>
+    </linearGradient>
+    <filter id="drop4" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="4" dy="14" stdDeviation="14" flood-color="#3C2512" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#wood4)"/>
+  <g opacity="0.14" stroke="#6E4A27" stroke-width="2">
+    <path d="M0 105 Q400 88 800 112" fill="none"/>
+    <path d="M0 295 Q420 310 800 286" fill="none"/>
+    <path d="M0 475 Q380 462 800 484" fill="none"/>
+  </g>
+  <g transform="translate(656 108) rotate(4)" filter="url(#drop4)">
+    <rect x="-14" y="48" width="64" height="22" rx="6" fill="#E6DEC8"/>
+    <rect x="6" y="-12" width="9" height="405" rx="4" fill="#7D4F2A"/>
+    <rect x="24" y="-12" width="9" height="405" rx="4" fill="#683F1F"/>
+  </g>
+  <g filter="url(#drop4)">
+    <circle cx="385" cy="304" r="226" fill="url(#plate4)"/>
+    <circle cx="385" cy="304" r="182" fill="#EFE7DA"/>
+    <ellipse cx="385" cy="312" rx="146" ry="130" fill="#7D290D" opacity="0.22"/>
+  </g>
+  <!-- Glazed chicken wings arranged radially -->
+  <g>
+    <g transform="translate(385 304) rotate(-52)">
+      <rect x="-24" y="-145" width="64" height="128" rx="30" fill="url(#wingGrad)"/>
+      <ellipse cx="4" cy="-95" rx="12" ry="34" fill="#FFB87A" opacity="0.45"/>
+    </g>
+    <g transform="translate(385 304) rotate(8)">
+      <rect x="-24" y="-148" width="64" height="130" rx="30" fill="url(#wingGrad)"/>
+      <ellipse cx="4" cy="-98" rx="12" ry="34" fill="#FFB87A" opacity="0.45"/>
+    </g>
+    <g transform="translate(385 304) rotate(68)">
+      <rect x="-24" y="-145" width="64" height="128" rx="30" fill="url(#wingGrad)"/>
+      <ellipse cx="4" cy="-95" rx="12" ry="34" fill="#FFB87A" opacity="0.45"/>
+    </g>
+    <g transform="translate(385 304) rotate(130)">
+      <rect x="-24" y="-145" width="64" height="128" rx="30" fill="url(#wingGrad)"/>
+      <ellipse cx="4" cy="-95" rx="12" ry="34" fill="#FFB87A" opacity="0.45"/>
+    </g>
+    <g transform="translate(385 304) rotate(190)">
+      <rect x="-24" y="-148" width="64" height="130" rx="30" fill="url(#wingGrad)"/>
+      <ellipse cx="4" cy="-98" rx="12" ry="34" fill="#FFB87A" opacity="0.45"/>
+    </g>
+    <g transform="translate(385 304) rotate(250)">
+      <rect x="-24" y="-144" width="64" height="126" rx="30" fill="url(#wingGrad)"/>
+      <ellipse cx="4" cy="-95" rx="12" ry="34" fill="#FFB87A" opacity="0.45"/>
+    </g>
+  </g>
+  <!-- Toasted white sesame seeds -->
+  <g fill="#FFF4DC">
+    <ellipse cx="322" cy="238" rx="4.5" ry="2.5" transform="rotate(24 322 238)"/>
+    <ellipse cx="348" cy="218" rx="4.5" ry="2.5" transform="rotate(-18 348 218)"/>
+    <ellipse cx="408" cy="214" rx="4.5" ry="2.5" transform="rotate(15 408 214)"/>
+    <ellipse cx="446" cy="252" rx="4.5" ry="2.5" transform="rotate(42 446 252)"/>
+    <ellipse cx="468" cy="306" rx="4.5" ry="2.5" transform="rotate(-30 468 306)"/>
+    <ellipse cx="436" cy="364" rx="4.5" ry="2.5" transform="rotate(20 436 364)"/>
+    <ellipse cx="378" cy="390" rx="4.5" ry="2.5" transform="rotate(-10 378 390)"/>
+    <ellipse cx="318" cy="356" rx="4.5" ry="2.5" transform="rotate(34 318 356)"/>
+    <ellipse cx="302" cy="296" rx="4.5" ry="2.5" transform="rotate(-24 302 296)"/>
+    <ellipse cx="384" cy="296" rx="4.5" ry="2.5" transform="rotate(16 384 296)"/>
+    <ellipse cx="398" cy="316" rx="4.5" ry="2.5" transform="rotate(-20 398 316)"/>
+  </g>
+  <!-- Fresh scallion garnish -->
+  <g fill="#53A847" stroke="#2D6D26" stroke-width="1.5">
+    <circle cx="384" cy="302" r="7"/>
+    <circle cx="368" cy="314" r="6"/>
+    <circle cx="402" cy="312" r="6"/>
+    <circle cx="386" cy="284" r="5.5"/>
+  </g>
+</svg>

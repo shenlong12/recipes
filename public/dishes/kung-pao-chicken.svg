@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="wood2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D7B78E"/>
+      <stop offset="100%" stop-color="#B0875A"/>
+    </linearGradient>
+    <radialGradient id="plate2" cx="46%" cy="42%" r="56%">
+      <stop offset="0%" stop-color="#F6F1E7"/>
+      <stop offset="82%" stop-color="#E4DACB"/>
+      <stop offset="100%" stop-color="#CFC3B1"/>
+    </radialGradient>
+    <radialGradient id="glaze2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C9591E" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#8C2A0D" stop-opacity="0.35"/>
+    </radialGradient>
+    <filter id="drop2" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="4" dy="14" stdDeviation="14" flood-color="#3C2512" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#wood2)"/>
+  <g opacity="0.14" stroke="#6E4A27" stroke-width="2">
+    <path d="M0 120 Q400 100 800 126" fill="none"/>
+    <path d="M0 280 Q410 296 800 272" fill="none"/>
+    <path d="M0 450 Q390 434 800 460" fill="none"/>
+  </g>
+  <g transform="translate(658 100) rotate(3)" filter="url(#drop2)">
+    <rect x="-14" y="48" width="64" height="22" rx="6" fill="#E6DFD1"/>
+    <rect x="6" y="-12" width="9" height="405" rx="4" fill="#8C5B32"/>
+    <rect x="24" y="-12" width="9" height="405" rx="4" fill="#774B27"/>
+  </g>
+  <g filter="url(#drop2)">
+    <circle cx="385" cy="304" r="226" fill="url(#plate2)"/>
+    <circle cx="385" cy="304" r="176" fill="#EDE5D7"/>
+    <ellipse cx="385" cy="306" rx="156" ry="142" fill="url(#glaze2)"/>
+  </g>
+  <!-- Chicken cubes -->
+  <g fill="#C96D29" stroke="#8C380E" stroke-width="2">
+    <rect x="278" y="218" width="52" height="44" rx="12" transform="rotate(-12 304 240)"/>
+    <rect x="352" y="196" width="56" height="46" rx="13" transform="rotate(8 380 219)"/>
+    <rect x="430" y="220" width="52" height="44" rx="12" transform="rotate(18 456 242)"/>
+    <rect x="258" y="290" width="56" height="46" rx="13" transform="rotate(10 286 313)"/>
+    <rect x="336" y="274" width="60" height="48" rx="14" transform="rotate(-6 366 298)"/>
+    <rect x="418" y="286" width="56" height="46" rx="13" transform="rotate(14 446 309)"/>
+    <rect x="294" y="352" width="54" height="46" rx="13" transform="rotate(-14 321 375)"/>
+    <rect x="372" y="346" width="58" height="46" rx="13" transform="rotate(5 401 369)"/>
+    <rect x="442" y="344" width="50" height="44" rx="12" transform="rotate(-10 467 366)"/>
+  </g>
+  <!-- Highlights on chicken -->
+  <g fill="#FFDDB8" opacity="0.55">
+    <ellipse cx="300" cy="230" rx="12" ry="4"/>
+    <ellipse cx="378" cy="210" rx="14" ry="5"/>
+    <ellipse cx="364" cy="288" rx="15" ry="5"/>
+    <ellipse cx="445" cy="299" rx="12" ry="4"/>
+    <ellipse cx="398" cy="358" rx="14" ry="5"/>
+  </g>
+  <!-- Roasted peanuts -->
+  <g fill="#E4B774" stroke="#A67432" stroke-width="1.5">
+    <ellipse cx="336" cy="248" rx="13" ry="8" transform="rotate(24 336 248)"/>
+    <ellipse cx="418" cy="260" rx="13" ry="8" transform="rotate(-18 418 260)"/>
+    <ellipse cx="318" cy="332" rx="13" ry="8" transform="rotate(-25 318 332)"/>
+    <ellipse cx="408" cy="336" rx="13" ry="8" transform="rotate(20 408 336)"/>
+    <ellipse cx="478" cy="316" rx="12" ry="7.5" transform="rotate(-12 478 316)"/>
+    <ellipse cx="358" cy="396" rx="13" ry="8" transform="rotate(12 358 396)"/>
+  </g>
+  <!-- Dried red chilies -->
+  <g fill="#B31D15" stroke="#6E0E0A" stroke-width="1.5">
+    <path d="M312 204 Q332 194 348 210 Q332 218 312 204 Z"/>
+    <path d="M440 264 Q464 256 476 276 Q456 282 440 264 Z"/>
+    <path d="M276 346 Q298 338 310 356 Q292 362 276 346 Z"/>
+    <path d="M406 392 Q428 386 440 404 Q420 408 406 392 Z"/>
+  </g>
+  <!-- Scallion segments -->
+  <g fill="#E4F0D0" stroke="#5D9A43" stroke-width="3">
+    <rect x="394" y="232" width="24" height="14" rx="5" transform="rotate(32 406 239)"/>
+    <rect x="294" y="274" width="24" height="14" rx="5" transform="rotate(-28 306 281)"/>
+    <rect x="352" y="328" width="26" height="14" rx="5" transform="rotate(18 365 335)"/>
+    <rect x="434" y="330" width="22" height="14" rx="5" transform="rotate(-35 445 337)"/>
+  </g>
+</svg>
