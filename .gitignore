@@ -1,4 +1,5 @@
 node_modules
 dist
+gitcode-release
 .DS_Store
 *.local
