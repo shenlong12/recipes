@@ -44,7 +44,7 @@ export function HomeView({
   const [quickOnly, setQuickOnly] = useState(false);
   const [favOnly, setFavOnly] = useState(false);
   const [customOnly, setCustomOnly] = useState(false);
-  const [heroIndex, setHeroIndex] = useState(0);
+  const [heroIndex, setHeroIndex] = useState(5);
   const [pickedRecipe, setPickedRecipe] = useState<Recipe | null>(null);
 
   const filtered = useMemo(() => {
@@ -327,9 +327,7 @@ export function HomeView({
                       {inCart ? (
                         <span className="in-cart-pill">已加清单</span>
                       ) : (
-                        <span>
-                          {recipe.category} · {recipe.defaultServings}人份
-                        </span>
+                        <span>{recipe.defaultServings}人份</span>
                       )}
                     </div>
                   </div>
