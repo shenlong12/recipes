@@ -10,13 +10,30 @@ export const DEFAULT_SHOPPING_STATE: ShoppingState = {
   customItems: [],
 };
 
+const SEED_BY_ID = new Map(SEED_RECIPES.map((r) => [r.id, r]));
+
+function migrateSeedCovers(recipes: Recipe[]): Recipe[] {
+  return recipes.map((r) => {
+    const seed = SEED_BY_ID.get(r.id);
+    if (!seed || r.isCustom) return r;
+    const isOldSvg =
+      !r.coverImage ||
+      r.coverImage.endsWith('.svg') ||
+      r.coverImage.startsWith('data:image/svg+xml');
+    if (isOldSvg) {
+      return { ...r, coverImage: seed.coverImage };
+    }
+    return r;
+  });
+}
+
 export function loadRecipes(): Recipe[] {
   try {
     const raw = localStorage.getItem(RECIPES_KEY);
     if (!raw) return SEED_RECIPES;
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed) || parsed.length === 0) return SEED_RECIPES;
-    return parsed as Recipe[];
+    return migrateSeedCovers(parsed as Recipe[]);
   } catch {
     return SEED_RECIPES;
   }

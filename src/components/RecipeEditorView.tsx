@@ -49,6 +49,7 @@ interface StepDraft {
 }
 
 const DIFFICULTIES: Difficulty[] = ['新手友好', '家常熟练', '进阶大厨'];
+const QUICK_TAGS = ['快手', '下饭', '新手友好', '一人食', '减脂', '聚餐', '微辣'];
 
 function makeEmptyIngredient(): IngredientDraft {
   return {
@@ -146,6 +147,16 @@ export function RecipeEditorView({
     } finally {
       setUploading(false);
       e.target.value = '';
+    }
+  };
+
+  const appendQuickTag = (tag: string) => {
+    const current = tagsText
+      .split(/[\s,，#]+/)
+      .map((t) => t.trim())
+      .filter(Boolean);
+    if (!current.includes(tag)) {
+      setTagsText([...current, tag].join(' '));
     }
   };
 
@@ -277,7 +288,7 @@ export function RecipeEditorView({
 
       <form onSubmit={handleSubmit}>
         <section className="form-section">
-          <label className="form-label">菜品封面（可选拍照或选色卡）</label>
+          <label className="form-label">菜品封面照片</label>
           <input
             ref={fileInputRef}
             type="file"
@@ -299,9 +310,9 @@ export function RecipeEditorView({
               <img src={coverImage} alt="封面预览" />
             ) : (
               <>
-                <Camera size={26} />
-                <span style={{ fontSize: 13.5, fontWeight: 700 }}>
-                  {uploading ? '正在压缩照片...' : '点此拍照或从手机相册选图'}
+                <Camera size={28} />
+                <span style={{ fontSize: 14, fontWeight: 700 }}>
+                  {uploading ? '正在压缩照片...' : '拍照或从手机相册选一张美图'}
                 </span>
               </>
             )}
@@ -363,7 +374,7 @@ export function RecipeEditorView({
 
           <div className="form-field">
             <label className="form-label" htmlFor="rcp-sub">
-              一句话风味简介
+              一句话风味描述
             </label>
             <input
               id="rcp-sub"
@@ -445,7 +456,7 @@ export function RecipeEditorView({
 
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label className="form-label" htmlFor="rcp-tags">
-              标签（空格分隔）
+              标签（空格分隔，或点击下方快选）
             </label>
             <input
               id="rcp-tags"
@@ -455,12 +466,24 @@ export function RecipeEditorView({
               value={tagsText}
               onChange={(e) => setTagsText(e.target.value)}
             />
+            <div className="tag-suggest-row">
+              {QUICK_TAGS.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  className="tag-suggest-chip"
+                  onClick={() => appendQuickTag(t)}
+                >
+                  +{t}
+                </button>
+              ))}
+            </div>
           </div>
         </section>
 
         <section className="form-section">
           <div className="section-header-row">
-            <h2 className="section-title">食材明细 *</h2>
+            <h2 className="section-title">用料明细 *</h2>
             <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
               数量留空则为「适量」
             </span>
@@ -554,7 +577,7 @@ export function RecipeEditorView({
           <div className="section-header-row">
             <h2 className="section-title">做法步骤 *</h2>
             <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
-              填分钟数可在做菜模式一键倒计时
+              填分钟数支持一键倒计时
             </span>
           </div>
 

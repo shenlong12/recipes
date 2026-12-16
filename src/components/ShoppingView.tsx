@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { IngredientCategory, Recipe, ShoppingState } from '../types';
 import { buildMergedShoppingList, INGREDIENT_CATEGORIES } from '../utils';
+import { RecipeCover } from './RecipeCover';
 
 interface ShoppingViewProps {
   recipes: Recipe[];
@@ -17,7 +18,11 @@ interface ShoppingViewProps {
   onUpdateDishServings: (recipeId: string, servings: number) => void;
   onRemoveDish: (recipeId: string) => void;
   onToggleMergedKey: (key: string) => void;
-  onAddCustomItem: (name: string, quantityText: string, category: IngredientCategory) => void;
+  onAddCustomItem: (
+    name: string,
+    quantityText: string,
+    category: IngredientCategory,
+  ) => void;
   onToggleCustomItem: (id: string) => void;
   onDeleteCustomItem: (id: string) => void;
   onClearChecked: () => void;
@@ -25,6 +30,13 @@ interface ShoppingViewProps {
   onOpenRecipe: (recipe: Recipe) => void;
   onNotify: (message: string) => void;
 }
+
+const AISLE_META: Record<IngredientCategory, { emoji: string; label: string }> = {
+  蔬菜菌菇: { emoji: '🥬', label: '蔬菜菌菇' },
+  肉蛋海鲜: { emoji: '🥩', label: '肉蛋海鲜' },
+  主食干货: { emoji: '🌾', label: '主食干货' },
+  调味香料: { emoji: '🧂', label: '调味香料' },
+};
 
 export function ShoppingView({
   recipes,
@@ -72,6 +84,8 @@ export function ShoppingView({
   const checkedCount =
     mergedItems.filter((m) => checkedSet.has(m.key)).length +
     shopping.customItems.filter((c) => c.checked).length;
+  const progressPct =
+    totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
 
   const handleAddCustom = (e: FormEvent) => {
     e.preventDefault();
@@ -98,7 +112,7 @@ export function ShoppingView({
     }
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
-      onNotify('买菜清单已复制，可直接发微信');
+      onNotify('买菜清单已复制，可直接粘贴发微信');
     } catch {
       onNotify('复制失败，请手动查看勾选');
     }
@@ -107,30 +121,45 @@ export function ShoppingView({
   return (
     <div className="page-pad">
       <div className="page-title-row">
-        <div>
-          <h1 className="page-title">买菜清单</h1>
-          {totalCount > 0 && (
-            <div style={{ fontSize: 12.5, color: 'var(--ink-muted)', marginTop: 2 }}>
-              已购 {checkedCount} / {totalCount} 项
-            </div>
-          )}
-        </div>
+        <h1 className="page-title">买菜清单</h1>
         {totalCount > 0 && (
-          <div style={{ display: 'flex', gap: 8 }}>
-            <button
-              type="button"
-              className="btn-outline"
-              style={{ padding: '8px 12px', fontSize: 12.5 }}
-              onClick={handleCopyChecklist}
-            >
-              <Copy size={14} />
-              复制发微信
-            </button>
-          </div>
+          <button
+            type="button"
+            className="btn-outline"
+            style={{ padding: '7px 12px', fontSize: 12.5 }}
+            onClick={handleCopyChecklist}
+          >
+            <Copy size={13.5} />
+            复制发微信
+          </button>
         )}
       </div>
 
-      {/* Planned Dishes */}
+      {totalCount > 0 && (
+        <div className="shop-progress-wrap">
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              fontSize: 13,
+              fontWeight: 700,
+            }}
+          >
+            <span>采购进度</span>
+            <span style={{ color: 'var(--sage)' }}>
+              已买 {checkedCount} / {totalCount} 项 ({progressPct}%)
+            </span>
+          </div>
+          <div className="shop-progress-bar">
+            <div
+              className="shop-progress-fill"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+        </div>
+      )}
+
       {shopping.plannedDishes.length > 0 && (
         <section className="section-card">
           <div className="section-header-row">
@@ -146,7 +175,7 @@ export function ShoppingView({
                 }
               }}
             >
-              全部清空
+              清空全部
             </button>
           </div>
           {shopping.plannedDishes.map((plan) => {
@@ -156,10 +185,18 @@ export function ShoppingView({
               <div key={plan.recipeId} className="planned-dish-card">
                 <button
                   type="button"
-                  className="planned-dish-name"
+                  className="planned-dish-left"
                   onClick={() => onOpenRecipe(recipe)}
                 >
-                  {recipe.title}
+                  <div className="planned-dish-thumb">
+                    <RecipeCover recipe={recipe} />
+                  </div>
+                  <div style={{ minWidth: 0 }}>
+                    <div className="planned-dish-name">{recipe.title}</div>
+                    <div className="planned-dish-sub">
+                      {recipe.cookTimeMinutes}分钟 · {recipe.category}
+                    </div>
+                  </div>
                 </button>
                 <div className="planned-dish-controls">
                   <div className="stepper">
@@ -172,7 +209,7 @@ export function ShoppingView({
                       }
                       aria-label="减少份数"
                     >
-                      <Minus size={13} />
+                      <Minus size={12} />
                     </button>
                     <span className="stepper-val">{plan.servings}份</span>
                     <button
@@ -184,7 +221,7 @@ export function ShoppingView({
                       }
                       aria-label="增加份数"
                     >
-                      <Plus size={13} />
+                      <Plus size={12} />
                     </button>
                   </div>
                   <button
@@ -193,7 +230,7 @@ export function ShoppingView({
                     onClick={() => onRemoveDish(plan.recipeId)}
                     aria-label="移除该菜"
                   >
-                    <X size={14} />
+                    <X size={13} />
                   </button>
                 </div>
               </div>
@@ -202,7 +239,6 @@ export function ShoppingView({
         </section>
       )}
 
-      {/* Quick Add Custom Item */}
       <form className="add-custom-form" onSubmit={handleAddCustom}>
         <input
           type="text"
@@ -223,7 +259,7 @@ export function ShoppingView({
         <button
           type="submit"
           className="btn-primary"
-          style={{ padding: '0 16px', borderRadius: 10, boxShadow: 'none' }}
+          style={{ padding: '0 15px', borderRadius: 12, boxShadow: 'none' }}
           aria-label="添加加购项"
         >
           <Plus size={18} />
@@ -237,91 +273,101 @@ export function ShoppingView({
           </div>
           <h3>买菜清单还是空的</h3>
           <p>
-            点开任意菜谱，调整好人数后点击「加入买菜清单」，相同食材会自动合并汇总。
+            点开任意菜谱，选好人数后点「加买菜」，多道菜相同的食材会自动帮你合并汇总。
           </p>
         </div>
       ) : (
         <>
-          {groupedByCategory.map((group) => (
-            <div key={group.category} className="aisle-group">
-              <div className="aisle-title">
-                <span>{group.category}</span>
-                <span>{group.merged.length + group.custom.length} 项</span>
-              </div>
+          {groupedByCategory.map((group) => {
+            const meta = AISLE_META[group.category];
+            return (
+              <section key={group.category} className="aisle-card">
+                <div className="aisle-title">
+                  <span className="aisle-badge">
+                    <span>{meta.emoji}</span>
+                    <span>{meta.label}</span>
+                  </span>
+                  <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
+                    {group.merged.length + group.custom.length} 项
+                  </span>
+                </div>
 
-              {group.merged.map((item) => {
-                const isChecked = checkedSet.has(item.key);
-                return (
-                  <button
-                    key={item.key}
-                    type="button"
-                    className={`shop-item-row ${isChecked ? 'checked' : ''}`}
-                    onClick={() => onToggleMergedKey(item.key)}
+                {group.merged.map((item) => {
+                  const isChecked = checkedSet.has(item.key);
+                  return (
+                    <button
+                      key={item.key}
+                      type="button"
+                      className={`shop-item-row ${isChecked ? 'checked' : ''}`}
+                      onClick={() => onToggleMergedKey(item.key)}
+                    >
+                      <div className="ingredient-left">
+                        <span
+                          className={`check-circle ${isChecked ? 'checked' : ''}`}
+                        >
+                          {isChecked && <Check size={12} strokeWidth={3} />}
+                        </span>
+                        <div>
+                          <div className="shop-item-name">{item.name}</div>
+                          <div className="shop-item-sources">
+                            用于：{item.sources.join('、')}
+                          </div>
+                        </div>
+                      </div>
+                      <span className="shop-item-qty">
+                        {item.quantityDisplay}
+                      </span>
+                    </button>
+                  );
+                })}
+
+                {group.custom.map((item) => (
+                  <div
+                    key={item.id}
+                    className={`shop-item-row ${item.checked ? 'checked' : ''}`}
                   >
-                    <div className="ingredient-left">
+                    <button
+                      type="button"
+                      className="ingredient-left"
+                      style={{ flex: 1, textAlign: 'left' }}
+                      onClick={() => onToggleCustomItem(item.id)}
+                    >
                       <span
-                        className={`check-circle ${isChecked ? 'checked' : ''}`}
+                        className={`check-circle ${item.checked ? 'checked' : ''}`}
                       >
-                        {isChecked && <Check size={13} strokeWidth={3} />}
+                        {item.checked && <Check size={12} strokeWidth={3} />}
                       </span>
                       <div>
                         <div className="shop-item-name">{item.name}</div>
-                        <div className="shop-item-sources">
-                          用于：{item.sources.join('、')}
-                        </div>
+                        <div className="shop-item-sources">手动加购</div>
                       </div>
-                    </div>
-                    <span className="shop-item-qty">{item.quantityDisplay}</span>
-                  </button>
-                );
-              })}
-
-              {group.custom.map((item) => (
-                <div
-                  key={item.id}
-                  className={`shop-item-row ${item.checked ? 'checked' : ''}`}
-                >
-                  <button
-                    type="button"
-                    className="ingredient-left"
-                    style={{ flex: 1, textAlign: 'left' }}
-                    onClick={() => onToggleCustomItem(item.id)}
-                  >
-                    <span
-                      className={`check-circle ${item.checked ? 'checked' : ''}`}
-                    >
-                      {item.checked && <Check size={13} strokeWidth={3} />}
-                    </span>
-                    <div>
-                      <div className="shop-item-name">{item.name}</div>
-                      <div className="shop-item-sources">手动加购</div>
-                    </div>
-                  </button>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span className="shop-item-qty">{item.quantityText}</span>
-                    <button
-                      type="button"
-                      className="icon-clear-btn"
-                      onClick={() => onDeleteCustomItem(item.id)}
-                      aria-label="删除加购项"
-                    >
-                      <Trash2 size={13} />
                     </button>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span className="shop-item-qty">{item.quantityText}</span>
+                      <button
+                        type="button"
+                        className="icon-clear-btn"
+                        onClick={() => onDeleteCustomItem(item.id)}
+                        aria-label="删除加购项"
+                      >
+                        <Trash2 size={12.5} />
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          ))}
+                ))}
+              </section>
+            );
+          })}
 
           {checkedCount > 0 && (
-            <div style={{ textAlign: 'center', marginTop: 12 }}>
+            <div style={{ textAlign: 'center', marginTop: 14 }}>
               <button
                 type="button"
                 className="btn-secondary"
                 onClick={onClearChecked}
               >
-                <Trash2 size={15} />
-                清除已勾选的临时加购 / 重置勾选
+                <Trash2 size={14} />
+                清除已勾选项目
               </button>
             </div>
           )}

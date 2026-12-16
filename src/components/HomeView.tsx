@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
 import {
+  ChefHat,
   Clock,
   Dices,
   Flame,
   Heart,
+  RefreshCw,
   Search,
   Sparkles,
   Utensils,
@@ -23,11 +25,11 @@ interface HomeViewProps {
 
 function getTimeGreeting(): string {
   const h = new Date().getHours();
-  if (h < 10) return '早安 · 元气厨房';
-  if (h < 14) return '午安 · 好好吃顿饭';
-  if (h < 18) return '下午好 · 准备今晚菜单';
-  if (h < 22) return '晚安 · 暖灶烟火气';
-  return '深夜食堂 · 慰藉胃袋';
+  if (h < 10) return '早安 · 烟火元气早餐';
+  if (h < 14) return '午安 · 好好吃顿午饭';
+  if (h < 18) return '下午好 · 构思今晚菜单';
+  if (h < 22) return '晚安 · 暖灶家常烟火';
+  return '深夜食堂 · 治愈胃与心';
 }
 
 export function HomeView({
@@ -42,6 +44,7 @@ export function HomeView({
   const [quickOnly, setQuickOnly] = useState(false);
   const [favOnly, setFavOnly] = useState(false);
   const [customOnly, setCustomOnly] = useState(false);
+  const [heroIndex, setHeroIndex] = useState(0);
   const [pickedRecipe, setPickedRecipe] = useState<Recipe | null>(null);
 
   const filtered = useMemo(() => {
@@ -61,7 +64,14 @@ export function HomeView({
   }, [recipes, query, category, quickOnly, favOnly, customOnly]);
 
   const hasActiveFilter =
-    Boolean(query.trim()) || category !== '全部' || quickOnly || favOnly || customOnly;
+    Boolean(query.trim()) ||
+    category !== '全部' ||
+    quickOnly ||
+    favOnly ||
+    customOnly;
+
+  const featuredRecipe =
+    recipes.length > 0 ? recipes[heroIndex % recipes.length] : null;
 
   const resetFilters = () => {
     setQuery('');
@@ -83,189 +93,260 @@ export function HomeView({
   };
 
   return (
-    <div className="page-pad">
-      <header className="home-header">
-        <div>
-          <div className="brand-greeting">{getTimeGreeting()}</div>
-          <h1 className="brand-title">暖灶食谱</h1>
+    <div>
+      {/* Sticky Frosted Header + Search */}
+      <header className="home-sticky-top">
+        <div className="home-top-row">
+          <div className="brand-cluster">
+            <div className="brand-mark">
+              <ChefHat size={19} strokeWidth={2.2} />
+            </div>
+            <div>
+              <h1 className="brand-title">暖灶食谱</h1>
+              <div className="brand-greeting">{getTimeGreeting()}</div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="dice-btn"
+            onClick={handleRandomPick}
+            aria-label="随机推荐一道菜"
+          >
+            <Dices size={15} />
+            今天吃啥
+          </button>
         </div>
-        <button
-          type="button"
-          className="dice-btn"
-          onClick={handleRandomPick}
-          aria-label="随机推荐一道菜"
-        >
-          <Dices size={17} />
-          今天吃啥
-        </button>
+
+        <div className="search-box">
+          <Search size={16} />
+          <input
+            type="search"
+            className="search-input"
+            placeholder="搜菜名、冰箱食材（如 鸡蛋、番茄、排骨）"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          {query && (
+            <button
+              type="button"
+              className="icon-clear-btn"
+              onClick={() => setQuery('')}
+              aria-label="清空搜索"
+            >
+              <X size={13} />
+            </button>
+          )}
+        </div>
       </header>
 
-      <div className="search-box">
-        <Search size={18} />
-        <input
-          type="search"
-          className="search-input"
-          placeholder="搜菜名、食材（如 鸡蛋、番茄、鸡翅）"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        {query && (
-          <button
-            type="button"
-            className="icon-clear-btn"
-            onClick={() => setQuery('')}
-            aria-label="清空搜索"
+      <div className="home-body">
+        {/* Editorial Hero Spotlight (hidden while searching/filtering) */}
+        {!hasActiveFilter && featuredRecipe && (
+          <div
+            role="button"
+            tabIndex={0}
+            className="hero-banner"
+            onClick={() => onSelectRecipe(featuredRecipe)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onSelectRecipe(featuredRecipe);
+              }
+            }}
           >
-            <X size={14} />
-          </button>
-        )}
-      </div>
-
-      <div className="chip-rail" role="tablist" aria-label="菜谱分类">
-        <button
-          type="button"
-          className={`cat-chip ${category === '全部' ? 'active' : ''}`}
-          onClick={() => setCategory('全部')}
-        >
-          全部
-        </button>
-        {RECIPE_CATEGORIES.map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            className={`cat-chip ${category === cat ? 'active' : ''}`}
-            onClick={() => setCategory(cat)}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-
-      <div className="quick-filters">
-        <button
-          type="button"
-          className={`filter-pill ${quickOnly ? 'active' : ''}`}
-          onClick={() => setQuickOnly((v) => !v)}
-        >
-          <Flame size={13} />
-          15分钟快手
-        </button>
-        <button
-          type="button"
-          className={`filter-pill ${favOnly ? 'active' : ''}`}
-          onClick={() => setFavOnly((v) => !v)}
-        >
-          <Heart size={13} fill={favOnly ? 'currentColor' : 'none'} />
-          已收藏
-        </button>
-        <button
-          type="button"
-          className={`filter-pill ${customOnly ? 'active' : ''}`}
-          onClick={() => setCustomOnly((v) => !v)}
-        >
-          <Sparkles size={13} />
-          我的私房菜
-        </button>
-      </div>
-
-      <div className="results-meta">
-        <span>共 {filtered.length} 道菜谱</span>
-        {hasActiveFilter && (
-          <button type="button" className="text-link-btn" onClick={resetFilters}>
-            重置筛选
-          </button>
-        )}
-      </div>
-
-      {filtered.length === 0 ? (
-        <div className="empty-state">
-          <div className="empty-state-icon">
-            <Utensils size={24} />
-          </div>
-          <h3>没有找到匹配的菜谱</h3>
-          <p>
-            换个食材关键词试试，或者亲自记录一道属于自己的私房拿手菜。
-          </p>
-          <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
-            {hasActiveFilter && (
-              <button type="button" className="btn-secondary" onClick={resetFilters}>
-                查看全部
-              </button>
-            )}
-            <button type="button" className="btn-primary" onClick={onGoCreate}>
-              记一道私房菜
-            </button>
-          </div>
-        </div>
-      ) : (
-        <div className="recipe-grid">
-          {filtered.map((recipe) => {
-            const inCart = plannedRecipeIds.has(recipe.id);
-            return (
-              <div
-                key={recipe.id}
-                role="button"
-                tabIndex={0}
-                className="recipe-card"
-                onClick={() => onSelectRecipe(recipe)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onSelectRecipe(recipe);
-                  }
-                }}
-              >
-                <div className="card-media">
-                  <RecipeCover recipe={recipe} />
-                  {recipe.isCustom && <span className="custom-badge">私房菜</span>}
-                  <span className="time-badge">
-                    <Clock size={11} />
-                    {recipe.cookTimeMinutes}分钟
-                  </span>
+            <RecipeCover recipe={featuredRecipe} eager />
+            <div className="hero-scrim">
+              <div className="hero-top-badges">
+                <span className="hero-kicker">
+                  <Sparkles size={12} />
+                  今日精选 · {featuredRecipe.cookTimeMinutes}分钟
+                </span>
+                {recipes.length > 1 && (
                   <button
                     type="button"
-                    className={`fav-fab ${recipe.favorite ? 'active' : ''}`}
-                    aria-label={recipe.favorite ? '取消收藏' : '收藏菜谱'}
+                    className="hero-switch-btn"
                     onClick={(e) => {
                       e.stopPropagation();
-                      onToggleFavorite(recipe.id);
+                      setHeroIndex((i) => (i + 1) % recipes.length);
                     }}
+                    aria-label="切换推荐菜谱"
                   >
-                    <Heart
-                      size={16}
-                      fill={recipe.favorite ? 'currentColor' : 'none'}
-                    />
+                    <RefreshCw size={11} />
+                    换一道
                   </button>
+                )}
+              </div>
+
+              <div className="hero-bottom">
+                <div style={{ minWidth: 0 }}>
+                  <h2 className="hero-title">{featuredRecipe.title}</h2>
+                  <p className="hero-desc">{featuredRecipe.subtitle}</p>
                 </div>
-                <div className="card-body">
-                  <h2 className="card-title">{recipe.title}</h2>
-                  <p className="card-sub">{recipe.subtitle}</p>
-                  <div className="card-footer-row">
-                    <span className="tag-mini">{recipe.difficulty}</span>
-                    {inCart ? (
-                      <span className="in-cart-dot">已加清单</span>
-                    ) : (
-                      <span style={{ fontSize: 11, color: 'var(--ink-muted)' }}>
-                        {recipe.defaultServings}人份
-                      </span>
+                <span className="hero-cta-pill">看做法</span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Category Rail */}
+        <div className="chip-rail" role="tablist" aria-label="菜谱分类">
+          <button
+            type="button"
+            className={`cat-chip ${category === '全部' ? 'active' : ''}`}
+            onClick={() => setCategory('全部')}
+          >
+            全部
+          </button>
+          {RECIPE_CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              className={`cat-chip ${category === cat ? 'active' : ''}`}
+              onClick={() => setCategory(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Quick Filter Pills + Count */}
+        <div className="quick-filters-bar">
+          <div className="quick-filters">
+            <button
+              type="button"
+              className={`filter-pill ${quickOnly ? 'active' : ''}`}
+              onClick={() => setQuickOnly((v) => !v)}
+            >
+              <Flame size={12} />
+              15分钟快手
+            </button>
+            <button
+              type="button"
+              className={`filter-pill ${favOnly ? 'active' : ''}`}
+              onClick={() => setFavOnly((v) => !v)}
+            >
+              <Heart size={12} fill={favOnly ? 'currentColor' : 'none'} />
+              收藏
+            </button>
+            <button
+              type="button"
+              className={`filter-pill ${customOnly ? 'active' : ''}`}
+              onClick={() => setCustomOnly((v) => !v)}
+            >
+              <Sparkles size={12} />
+              私房菜
+            </button>
+          </div>
+
+          {hasActiveFilter ? (
+            <button
+              type="button"
+              className="text-link-btn"
+              onClick={resetFilters}
+            >
+              重置({filtered.length})
+            </button>
+          ) : (
+            <span className="count-label">{filtered.length} 道</span>
+          )}
+        </div>
+
+        {/* 2-Column Editorial Food Cards */}
+        {filtered.length === 0 ? (
+          <div className="empty-state">
+            <div className="empty-state-icon">
+              <Utensils size={24} />
+            </div>
+            <h3>没有找到匹配的菜谱</h3>
+            <p>
+              换个食材关键词试试，或者亲自记录一道属于自己的拿手私房菜。
+            </p>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+              {hasActiveFilter && (
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={resetFilters}
+                >
+                  查看全部
+                </button>
+              )}
+              <button type="button" className="btn-primary" onClick={onGoCreate}>
+                记一道私房菜
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="recipe-grid">
+            {filtered.map((recipe) => {
+              const inCart = plannedRecipeIds.has(recipe.id);
+              return (
+                <div
+                  key={recipe.id}
+                  role="button"
+                  tabIndex={0}
+                  className="recipe-card"
+                  onClick={() => onSelectRecipe(recipe)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onSelectRecipe(recipe);
+                    }
+                  }}
+                >
+                  <div className="card-media">
+                    <RecipeCover recipe={recipe} />
+                    <div className="card-media-vignette" />
+                    {recipe.isCustom && (
+                      <span className="custom-badge">私房菜</span>
                     )}
+                    <span className="time-badge">
+                      <Clock size={10.5} />
+                      {recipe.cookTimeMinutes}分钟
+                    </span>
+                    <button
+                      type="button"
+                      className={`fav-fab ${recipe.favorite ? 'active' : ''}`}
+                      aria-label={recipe.favorite ? '取消收藏' : '收藏菜谱'}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleFavorite(recipe.id);
+                      }}
+                    >
+                      <Heart
+                        size={15}
+                        fill={recipe.favorite ? 'currentColor' : 'none'}
+                      />
+                    </button>
+                  </div>
+                  <div className="card-body">
+                    <h2 className="card-title">{recipe.title}</h2>
+                    <div className="card-meta-line">
+                      <span className="card-pill-soft">{recipe.difficulty}</span>
+                      {inCart ? (
+                        <span className="in-cart-pill">已加清单</span>
+                      ) : (
+                        <span>
+                          {recipe.category} · {recipe.defaultServings}人份
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
+              );
+            })}
+          </div>
+        )}
+      </div>
 
+      {/* Random Dish Picker Modal */}
       {pickedRecipe && (
         <div
           className="modal-backdrop"
           onClick={() => setPickedRecipe(null)}
         >
-          <div
-            className="modal-card"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
             <div
               style={{
                 display: 'flex',
@@ -281,7 +362,7 @@ export function HomeView({
                   color: 'var(--accent)',
                 }}
               >
-                ✨ 今日灵感推荐
+                ✨ 今日菜单抽签
               </span>
               <button
                 type="button"
@@ -289,32 +370,31 @@ export function HomeView({
                 onClick={() => setPickedRecipe(null)}
                 aria-label="关闭弹窗"
               >
-                <X size={15} />
+                <X size={14} />
               </button>
             </div>
             <div
               style={{
-                borderRadius: 14,
+                borderRadius: 16,
                 overflow: 'hidden',
                 aspectRatio: '4 / 3',
-                marginBottom: 12,
+                marginBottom: 13,
               }}
             >
-              <RecipeCover recipe={pickedRecipe} />
+              <RecipeCover recipe={pickedRecipe} eager />
             </div>
-            <h3 style={{ margin: '0 0 4px', fontSize: 20 }}>
+            <h3 style={{ margin: '0 0 5px', fontSize: 20, fontWeight: 800 }}>
               {pickedRecipe.title}
             </h3>
             <p
               style={{
-                margin: '0 0 14px',
+                margin: '0 0 16px',
                 fontSize: 13.5,
                 color: 'var(--ink-secondary)',
                 lineHeight: 1.5,
               }}
             >
-              {pickedRecipe.subtitle} · 约 {pickedRecipe.cookTimeMinutes} 分钟 ·{' '}
-              {pickedRecipe.difficulty}
+              {pickedRecipe.subtitle} · 约 {pickedRecipe.cookTimeMinutes} 分钟
             </p>
             <div style={{ display: 'flex', gap: 10 }}>
               <button
@@ -323,8 +403,8 @@ export function HomeView({
                 style={{ flex: 1 }}
                 onClick={handleRandomPick}
               >
-                <Dices size={16} />
-                换一道
+                <Dices size={15} />
+                再抽一道
               </button>
               <button
                 type="button"
@@ -336,7 +416,7 @@ export function HomeView({
                   onSelectRecipe(chosen);
                 }}
               >
-                就做这道
+                就吃这道
               </button>
             </div>
           </div>

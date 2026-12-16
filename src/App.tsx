@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
-  PlusCircle,
+  Plus,
   ShoppingBasket,
   User,
 } from 'lucide-react';
@@ -302,7 +302,7 @@ export function App() {
       );
       return [...customOnly, ...SEED_RECIPES];
     });
-    notify('已恢复内置 8 道经典菜谱');
+    notify('已刷新内置 8 道经典菜谱与实拍封面');
   }, [notify]);
 
   const switchTab = (tab: AppTab) => {
@@ -410,13 +410,14 @@ export function App() {
         />
       )}
 
+      {/* Mini-Program Elevated Bottom Tab Bar */}
       <nav className="bottom-nav" aria-label="主导航">
         <button
           type="button"
           className={`nav-item ${activeTab === 'home' ? 'active' : ''}`}
           onClick={() => switchTab('home')}
         >
-          <BookOpen size={21} strokeWidth={activeTab === 'home' ? 2.4 : 1.9} />
+          <BookOpen size={20} strokeWidth={activeTab === 'home' ? 2.4 : 1.9} />
           <span>食谱</span>
         </button>
 
@@ -426,7 +427,7 @@ export function App() {
           onClick={() => switchTab('shopping')}
         >
           <ShoppingBasket
-            size={21}
+            size={20}
             strokeWidth={activeTab === 'shopping' ? 2.4 : 1.9}
           />
           {pendingShopCount > 0 && (
@@ -437,27 +438,27 @@ export function App() {
           <span>买菜</span>
         </button>
 
-        <button
-          type="button"
-          className={`nav-item ${activeTab === 'create' ? 'active' : ''}`}
-          onClick={() => {
-            setEditingRecipe(null);
-            switchTab('create');
-          }}
-        >
-          <PlusCircle
-            size={21}
-            strokeWidth={activeTab === 'create' ? 2.4 : 1.9}
-          />
-          <span>记一道</span>
-        </button>
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <button
+            type="button"
+            className="nav-create-pill"
+            onClick={() => {
+              setEditingRecipe(null);
+              switchTab('create');
+            }}
+            aria-label="记一道私房菜"
+          >
+            <Plus size={16} strokeWidth={2.8} />
+            <span>记一道</span>
+          </button>
+        </div>
 
         <button
           type="button"
           className={`nav-item ${activeTab === 'me' ? 'active' : ''}`}
           onClick={() => switchTab('me')}
         >
-          <User size={21} strokeWidth={activeTab === 'me' ? 2.4 : 1.9} />
+          <User size={20} strokeWidth={activeTab === 'me' ? 2.4 : 1.9} />
           <span>我的</span>
         </button>
       </nav>

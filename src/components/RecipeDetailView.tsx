@@ -95,7 +95,7 @@ export function RecipeDetailView({
         return;
       }
       await navigator.clipboard.writeText(text);
-      onNotify('菜谱已复制，可直接粘贴发给家人或微信');
+      onNotify('菜谱已复制，可直接粘贴发微信');
     } catch {
       try {
         await navigator.clipboard.writeText(text);
@@ -126,6 +126,7 @@ export function RecipeDetailView({
       <div className="detail-container">
         <div className="detail-hero">
           <RecipeCover recipe={recipe} eager />
+          <div className="detail-hero-scrim" />
           <div className="detail-topbar">
             <button
               type="button"
@@ -133,7 +134,7 @@ export function RecipeDetailView({
               onClick={onClose}
               aria-label="返回"
             >
-              <ArrowLeft size={20} />
+              <ArrowLeft size={19} />
             </button>
             <div className="detail-topbar-actions">
               <button
@@ -142,7 +143,7 @@ export function RecipeDetailView({
                 onClick={handleShare}
                 aria-label="分享菜谱"
               >
-                <Share2 size={18} />
+                <Share2 size={17} />
               </button>
               <button
                 type="button"
@@ -150,7 +151,7 @@ export function RecipeDetailView({
                 onClick={() => onEditRecipe(recipe)}
                 aria-label="编辑菜谱"
               >
-                <Pencil size={18} />
+                <Pencil size={17} />
               </button>
               <button
                 type="button"
@@ -159,7 +160,7 @@ export function RecipeDetailView({
                 aria-label={recipe.favorite ? '取消收藏' : '收藏'}
               >
                 <Heart
-                  size={19}
+                  size={18}
                   fill={recipe.favorite ? 'currentColor' : 'none'}
                 />
               </button>
@@ -168,29 +169,13 @@ export function RecipeDetailView({
         </div>
 
         <div className="detail-sheet">
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 6,
-              marginBottom: 8,
-              flexWrap: 'wrap',
-            }}
-          >
-            <span className="tag-mini">{recipe.category}</span>
+          <div className="detail-tags-row">
+            <span className="detail-cat-tag">{recipe.category}</span>
             {recipe.isCustom && (
-              <span
-                className="tag-mini"
-                style={{
-                  background: 'var(--bg-accent-soft)',
-                  color: 'var(--accent)',
-                }}
-              >
-                我的私房菜
-              </span>
+              <span className="detail-cat-tag">我的私房菜</span>
             )}
             {recipe.tags.slice(0, 3).map((tag) => (
-              <span key={tag} className="tag-mini">
+              <span key={tag} className="detail-hash-tag">
                 #{tag}
               </span>
             ))}
@@ -217,15 +202,15 @@ export function RecipeDetailView({
                   : `${recipe.steps.length} 步`}
               </div>
               <div className="meta-box-lbl">
-                {recipe.caloriesPerServing ? '单份热量参考' : '做法步骤'}
+                {recipe.caloriesPerServing ? '单份热量' : '做法步骤'}
               </div>
             </div>
           </div>
 
-          {/* Ingredients Card */}
+          {/* Clean Hairline Ingredient Table */}
           <section className="section-card">
             <div className="section-header-row">
-              <h2 className="section-title">食材清单</h2>
+              <h2 className="section-title">用料清单</h2>
               <div className="stepper" aria-label="调整用餐人数">
                 <button
                   type="button"
@@ -234,7 +219,7 @@ export function RecipeDetailView({
                   onClick={() => setServings((s) => Math.max(1, s - 1))}
                   aria-label="减少一人份"
                 >
-                  <Minus size={15} />
+                  <Minus size={14} />
                 </button>
                 <span className="stepper-val">{servings} 人份</span>
                 <button
@@ -244,14 +229,14 @@ export function RecipeDetailView({
                   onClick={() => setServings((s) => Math.min(12, s + 1))}
                   aria-label="增加一人份"
                 >
-                  <Plus size={15} />
+                  <Plus size={14} />
                 </button>
               </div>
             </div>
             <p className="ingredient-hint">
-              点选家里已有的食材（加入买菜清单时将自动跳过）
+              点选家里已备好的食材，加买菜清单时将自动跳过
               {servings !== recipe.defaultServings &&
-                ` · 已按 ${servings} 人份自动换算`}
+                ` · 已按 ${servings} 人份换算`}
             </p>
 
             <div className="ingredient-list">
@@ -273,7 +258,7 @@ export function RecipeDetailView({
                       <span
                         className={`check-circle ${owned ? 'checked' : ''}`}
                       >
-                        {owned && <Check size={13} strokeWidth={3} />}
+                        {owned && <Check size={12} strokeWidth={3} />}
                       </span>
                       <div>
                         <div className="ing-name">{ing.name}</div>
@@ -294,8 +279,8 @@ export function RecipeDetailView({
                 className="btn-secondary"
                 onClick={excludeBasicPantry}
               >
-                <Sparkles size={15} />
-                排除基础调料
+                <Sparkles size={14} />
+                排除常见基础调料
               </button>
               {ownedIds.size > 0 && (
                 <button
@@ -303,13 +288,13 @@ export function RecipeDetailView({
                   className="btn-outline"
                   onClick={() => setOwnedIds(new Set())}
                 >
-                  重置勾选
+                  取消已选
                 </button>
               )}
             </div>
           </section>
 
-          {/* Steps Preview Card */}
+          {/* Editorial Numbered Steps */}
           <section className="section-card">
             <div className="section-header-row">
               <h2 className="section-title">
@@ -321,7 +306,7 @@ export function RecipeDetailView({
                     color: 'var(--ink-muted)',
                   }}
                 >
-                  ({recipe.steps.length}步)
+                  共 {recipe.steps.length} 步
                 </span>
               </h2>
             </div>
@@ -329,7 +314,9 @@ export function RecipeDetailView({
             <div className="step-preview-list">
               {recipe.steps.map((step, index) => (
                 <div key={step.id} className="step-preview-item">
-                  <span className="step-num-badge">{index + 1}</span>
+                  <span className="step-num-badge">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
                   <div className="step-preview-content">
                     {(step.title || step.durationSeconds) && (
                       <div className="step-preview-title">
@@ -389,7 +376,7 @@ export function RecipeDetailView({
             className="btn-primary"
             onClick={() => onStartCooking(recipe, servings)}
           >
-            <Flame size={18} />
+            <Flame size={17} />
             开始做菜
           </button>
         </div>

@@ -1,5 +1,7 @@
 import { ChangeEvent, useRef } from 'react';
 import {
+  ChefHat,
+  ChevronRight,
   Download,
   RotateCcw,
   Smartphone,
@@ -57,7 +59,7 @@ export function MeView({
     a.download = `暖灶食谱备份_${dateStr}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    onNotify('已导出 JSON 备份文件，可存到微信或网盘');
+    onNotify('已导出 JSON 备份文件，可发微信保存');
   };
 
   const handleImportFile = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -81,33 +83,53 @@ export function MeView({
 
   return (
     <div className="page-pad">
-      <div className="page-title-row">
-        <h1 className="page-title">我的厨房</h1>
+      {/* Culinary Profile Banner */}
+      <div className="profile-banner">
+        <div className="profile-banner-head">
+          <div className="profile-avatar">
+            <ChefHat size={27} strokeWidth={2.1} />
+          </div>
+          <div>
+            <h1 style={{ margin: 0, fontSize: 21, fontWeight: 800 }}>
+              我的私房灶台
+            </h1>
+            <div
+              style={{
+                fontSize: 12.5,
+                color: 'rgba(255,255,255,0.78)',
+                marginTop: 3,
+              }}
+            >
+              纯本地隐私保存 · 手机断网也能随时翻阅
+            </div>
+          </div>
+        </div>
+
+        <div className="profile-stats-row">
+          <div className="profile-stat-item">
+            <div className="profile-stat-val">{recipes.length}</div>
+            <div className="profile-stat-lbl">总菜谱</div>
+          </div>
+          <div className="profile-stat-item">
+            <div className="profile-stat-val">{customCount}</div>
+            <div className="profile-stat-lbl">私房菜</div>
+          </div>
+          <div className="profile-stat-item">
+            <div className="profile-stat-val">{favCount}</div>
+            <div className="profile-stat-lbl">已收藏</div>
+          </div>
+          <div className="profile-stat-item">
+            <div className="profile-stat-val">{pendingShopCount}</div>
+            <div className="profile-stat-lbl">待买项</div>
+          </div>
+        </div>
       </div>
 
-      <div className="stats-grid">
-        <div className="stat-tile">
-          <div className="stat-val">{recipes.length}</div>
-          <div className="stat-lbl">菜谱总数</div>
-        </div>
-        <div className="stat-tile">
-          <div className="stat-val">{customCount}</div>
-          <div className="stat-lbl">我的私房菜</div>
-        </div>
-        <div className="stat-tile">
-          <div className="stat-val">{favCount}</div>
-          <div className="stat-lbl">收藏菜谱</div>
-        </div>
-        <div className="stat-tile">
-          <div className="stat-val">{pendingShopCount}</div>
-          <div className="stat-lbl">待买食材</div>
-        </div>
-      </div>
-
+      {/* Add to Phone Home Screen Card */}
       <section className="section-card">
         <div className="section-header-row">
           <h2 className="section-title">
-            <Smartphone size={18} color="var(--accent)" />
+            <Smartphone size={17} color="var(--accent)" />
             添加到手机桌面（像小程序一样用）
           </h2>
         </div>
@@ -118,11 +140,11 @@ export function MeView({
               margin: 0,
               fontSize: 13.5,
               color: 'var(--sage)',
-              fontWeight: 600,
-              lineHeight: 1.55,
+              fontWeight: 700,
+              lineHeight: 1.6,
             }}
           >
-            ✅ 你当前正以全屏 App 模式运行，已支持离线打开！
+            ✅ 当前正以全屏桌面 App 模式运行，已开启离线缓存！
           </p>
         ) : (
           <>
@@ -144,27 +166,20 @@ export function MeView({
               }}
             >
               <div>
-                <strong>iPhone (Safari)：</strong>点击底部中间「分享」图标 →
-                下滑选择「添加到主屏幕」→ 点击添加。
+                <strong>iPhone (Safari)：</strong>点底部中间「分享」图标 →
+                下滑选择「添加到主屏幕」→ 点右上角「添加」。
               </div>
               <div style={{ marginTop: 6 }}>
-                <strong>安卓手机 (Chrome / Edge / 自带浏览器)：</strong>
-                点击右上角菜单「⋮」→ 选择「添加到主屏幕」或「安装应用」。
-              </div>
-              <div style={{ marginTop: 6 }}>
-                <strong>微信里打开时：</strong>点右上角「···」→
-                「在默认浏览器中打开」，再添加到主屏幕，之后桌面一点即开。
+                <strong>安卓手机：</strong>
+                点浏览器右上角「⋮」→ 选择「添加到主屏幕」或「安装应用」。
               </div>
             </div>
           </>
         )}
       </section>
 
-      <section className="section-card">
-        <div className="section-header-row">
-          <h2 className="section-title">数据备份与换机同步</h2>
-        </div>
-
+      {/* iOS / WeChat style grouped settings list */}
+      <section className="ios-group-card">
         <input
           ref={fileInputRef}
           type="file"
@@ -173,18 +188,22 @@ export function MeView({
           onChange={handleImportFile}
         />
 
-        <button
-          type="button"
-          className="settings-row"
-          onClick={handleExport}
-        >
-          <div>
-            <div className="settings-row-title">导出菜谱备份 (.json)</div>
-            <div className="settings-row-desc">
-              把所有私房菜、心得和买菜清单打包保存，发微信即可传到另一台设备
+        <button type="button" className="settings-row" onClick={handleExport}>
+          <div className="settings-row-left">
+            <span
+              className="settings-icon-box"
+              style={{ background: 'var(--bg-accent-soft)', color: 'var(--accent)' }}
+            >
+              <Download size={18} />
+            </span>
+            <div>
+              <div className="settings-row-title">导出菜谱备份 (.json)</div>
+              <div className="settings-row-desc">
+                发一份到微信文件传输助手，换手机随时恢复
+              </div>
             </div>
           </div>
-          <Download size={20} color="var(--accent)" />
+          <ChevronRight size={17} color="var(--ink-muted)" />
         </button>
 
         <button
@@ -192,13 +211,21 @@ export function MeView({
           className="settings-row"
           onClick={() => fileInputRef.current?.click()}
         >
-          <div>
-            <div className="settings-row-title">从备份文件导入</div>
-            <div className="settings-row-desc">
-              自动合并导入的菜谱，不会覆盖你手机里已有的其他私房菜
+          <div className="settings-row-left">
+            <span
+              className="settings-icon-box"
+              style={{ background: 'var(--bg-sage-soft)', color: 'var(--sage)' }}
+            >
+              <Upload size={18} />
+            </span>
+            <div>
+              <div className="settings-row-title">从备份文件导入</div>
+              <div className="settings-row-desc">
+                合并导入菜谱，不会覆盖你手机里已有的私房菜
+              </div>
             </div>
           </div>
-          <Upload size={20} color="var(--accent)" />
+          <ChevronRight size={17} color="var(--ink-muted)" />
         </button>
 
         <button
@@ -207,33 +234,40 @@ export function MeView({
           onClick={() => {
             if (
               window.confirm(
-                '确定恢复内置的 8 道经典示例菜谱吗？（你新建的私房菜会保留）',
+                '确定恢复/刷新内置的 8 道经典示例菜谱吗？（你新建的私房菜会保留）',
               )
             ) {
               onResetSeeds();
             }
           }}
         >
-          <div>
-            <div className="settings-row-title">恢复内置经典菜谱</div>
-            <div className="settings-row-desc">
-              重新补齐或还原初始的 8 道示例菜谱，保留你自己录入的私房菜
+          <div className="settings-row-left">
+            <span
+              className="settings-icon-box"
+              style={{ background: 'var(--bg-amber-soft)', color: 'var(--amber)' }}
+            >
+              <RotateCcw size={17} />
+            </span>
+            <div>
+              <div className="settings-row-title">刷新内置 8 道经典菜谱</div>
+              <div className="settings-row-desc">
+                更新内置菜谱实拍封面与内容，保留你的私房菜
+              </div>
             </div>
           </div>
-          <RotateCcw size={19} color="var(--ink-secondary)" />
+          <ChevronRight size={17} color="var(--ink-muted)" />
         </button>
       </section>
 
       <div
         style={{
           textAlign: 'center',
-          fontSize: 12,
+          fontSize: 11.5,
           color: 'var(--ink-muted)',
-          padding: '8px 0 12px',
-          lineHeight: 1.6,
+          padding: '6px 0 12px',
         }}
       >
-        暖灶食谱 · 纯本地隐私存储 · 支持离线浏览
+        暖灶食谱 v2.0 · 随身家庭美食小本本
       </div>
     </div>
   );

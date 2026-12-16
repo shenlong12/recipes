@@ -56,7 +56,6 @@ export function CookingMode({
   const totalSteps = recipe.steps.length;
   const currentStep = recipe.steps[stepIndex];
 
-  // Screen Wake Lock management
   useEffect(() => {
     let cancelled = false;
 
@@ -113,7 +112,6 @@ export function CookingMode({
     };
   }, [keepAwake]);
 
-  // Countdown tick loop
   useEffect(() => {
     const hasRunning = timers.some((t) => t.running && !t.finished);
     if (!hasRunning) return;
@@ -194,10 +192,6 @@ export function CookingMode({
     onExit();
   };
 
-  const progressPct = completed
-    ? 100
-    : Math.round(((stepIndex + 1) / Math.max(1, totalSteps)) * 100);
-
   return (
     <div className={`cook-overlay ${darkTheme ? 'dark' : ''}`}>
       <header className="cook-header">
@@ -207,7 +201,7 @@ export function CookingMode({
           onClick={onExit}
           aria-label="退出做菜模式"
         >
-          <X size={16} />
+          <X size={15} />
           退出
         </button>
 
@@ -245,11 +239,14 @@ export function CookingMode({
         </div>
       </header>
 
-      <div className="cook-progress-track">
-        <div
-          className="cook-progress-fill"
-          style={{ width: `${progressPct}%` }}
-        />
+      {/* Segmented step progress bars */}
+      <div className="cook-steps-dots" aria-hidden="true">
+        {recipe.steps.map((s, idx) => (
+          <div
+            key={s.id}
+            className={`cook-step-dot ${completed || idx <= stepIndex ? 'done' : ''}`}
+          />
+        ))}
       </div>
 
       {timers.length > 0 && (
@@ -293,18 +290,18 @@ export function CookingMode({
           <div style={{ textAlign: 'center' }}>
             <div
               style={{
-                width: 68,
-                height: 68,
-                borderRadius: '50%',
-                background: 'rgba(61, 122, 84, 0.16)',
+                width: 72,
+                height: 72,
+                borderRadius: 24,
+                background: 'rgba(51, 122, 82, 0.14)',
                 color: 'var(--sage)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                marginBottom: 14,
+                marginBottom: 16,
               }}
             >
-              <CheckCircle2 size={36} />
+              <CheckCircle2 size={38} />
             </div>
             <h2 className="cook-step-heading">大功告成，准备开饭！</h2>
             <p
@@ -312,12 +309,12 @@ export function CookingMode({
                 fontSize: 15,
                 opacity: 0.78,
                 marginBottom: 20,
-                lineHeight: 1.6,
+                lineHeight: 1.65,
               }}
             >
-              「{recipe.title}」({servings}人份) 已全部完成。
+              「{recipe.title}」({servings}人份) 已完成。
               <br />
-              要不要随手记一句本次的火候或咸淡心得？
+              随手记一句今天的咸淡或火候心得吧：
             </p>
             <textarea
               className="text-input"
@@ -334,7 +331,7 @@ export function CookingMode({
             <button
               type="button"
               className="btn-primary"
-              style={{ width: '100%' }}
+              style={{ width: '100%', height: 50 }}
               onClick={handleFinishWithNote}
             >
               保存心得并返回菜谱
@@ -343,7 +340,8 @@ export function CookingMode({
         ) : (
           <div>
             <div className="cook-step-kicker">
-              步骤 {stepIndex + 1} / {totalSteps} · 左右滑动可切步
+              步骤 {String(stepIndex + 1).padStart(2, '0')} /{' '}
+              {String(totalSteps).padStart(2, '0')} · 左右滑动可切步
             </div>
             {currentStep.title && (
               <h2 className="cook-step-heading">{currentStep.title}</h2>
@@ -352,7 +350,7 @@ export function CookingMode({
 
             {currentStep.tip && (
               <div className="cook-step-tip">
-                <strong>厨房小贴士：</strong>
+                <strong>💡 厨房小贴士：</strong>
                 {currentStep.tip}
               </div>
             )}
@@ -370,7 +368,7 @@ export function CookingMode({
                       )
                     }
                   >
-                    <Timer size={20} />
+                    <Timer size={19} />
                     启动本步计时 · {formatMinutesLabel(currentStep.durationSeconds)}
                   </button>
                 )}
@@ -436,7 +434,7 @@ export function CookingMode({
           <div className="cook-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="section-header-row">
               <h3 className="section-title">
-                本菜食材清单（{servings}人份）
+                本菜用料（{servings}人份）
               </h3>
               <button
                 type="button"
@@ -444,7 +442,7 @@ export function CookingMode({
                 onClick={() => setShowIngredients(false)}
                 aria-label="关闭食材抽屉"
               >
-                <X size={16} />
+                <X size={15} />
               </button>
             </div>
             <div className="ingredient-list">

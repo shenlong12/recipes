@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nuanzao-recipes-v1';
+const CACHE_NAME = 'nuanzao-recipes-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -8,12 +8,12 @@ const CORE_ASSETS = [
   './icons/icon-512.png',
   './dishes/tomato-egg.jpg',
   './dishes/garlic-broccoli.jpg',
-  './dishes/braised-pork.svg',
-  './dishes/kung-pao-chicken.svg',
-  './dishes/scallion-noodles.svg',
-  './dishes/cola-wings.svg',
-  './dishes/pork-rib-soup.svg',
-  './dishes/mapo-tofu.svg',
+  './dishes/braised-pork.jpg',
+  './dishes/kung-pao-chicken.jpg',
+  './dishes/scallion-noodles.jpg',
+  './dishes/cola-wings.jpg',
+  './dishes/pork-rib-soup.jpg',
+  './dishes/mapo-tofu.jpg',
 ];
 
 self.addEventListener('install', (event) => {
